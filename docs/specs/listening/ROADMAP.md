@@ -30,4 +30,4 @@ Spec: `docs/specs/listening/SPEC.md`. Branch: `feat/listening-section`. Tick eac
 ## Kameron's manual steps (not for the harness)
 1. Create a Last.fm account, then an API key at https://www.last.fm/api/account/create (read-only key)
 2. Install a scrobbler that sends Apple Music plays to Last.fm (iPhone: "Scrobbles for Last.fm"; Mac: NepTunes or similar)
-3. Add repo variables `LASTFM_USER` and `LASTFM_API_KEY` under GitHub → kamfolio → Settings → Variables
+3. Add repository variables (or secrets) `LASTFM_USER` and `LASTFM_API_KEY` under GitHub → kamfolio → Settings. Secrets take precedence if both are set. These values are embedded in the public site; the API key is not private.
