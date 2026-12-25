@@ -27,11 +27,21 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm test
+      - name: Check production listening configuration
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          LASTFM_USER: ${{ secrets.LASTFM_USER || vars.LASTFM_USER }}
+          LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY || vars.LASTFM_API_KEY }}
+        run: |
+          if [ -z "$LASTFM_USER" ] || [ -z "$LASTFM_API_KEY" ]; then
+            echo "::error::Configure LASTFM_USER and LASTFM_API_KEY as repository variables or secrets."
+            exit 1
+          fi
+
       - run: npm run build
         env:
-          # Listening section (docs/specs/listening); unset → section is hidden
-          NEXT_PUBLIC_LASTFM_USER: ${{ secrets.LASTFM_USER }}
-          NEXT_PUBLIC_LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
+          NEXT_PUBLIC_LASTFM_USER: ${{ secrets.LASTFM_USER || vars.LASTFM_USER }}
+          NEXT_PUBLIC_LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY || vars.LASTFM_API_KEY }}
 
       - uses: actions/upload-artifact@v4
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
