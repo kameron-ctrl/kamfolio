@@ -8,7 +8,7 @@
  *   4b. kam.md doorway: teaser that opens the Twitter-style side page (docs/specs/kam-md)
  *   5. Skills, then Campus involvement: Strikers, Kappa Kappa Psi, Marching "100" (each with photos)
  *   6. Journey timeline (docs/specs/personality-timeline)
- *   7. Listening: now playing on Apple Music via Last.fm (docs/specs/listening)
+ *   7. Listening: now playing on Apple Music via ListenBrainz (docs/specs/listening)
  *   8. Resume: the PDF page plus download / open links
  */
 import { Fragment } from "react";

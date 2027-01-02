@@ -2,7 +2,7 @@
 
 /**
  * Listening (docs/specs/listening). What's playing on Apple Music now, or the last
- * play, with the five before it. Plays come from Last.fm; with no source configured
+ * play, with the five before it. Plays come from ListenBrainz; with no source configured
  * in production the section isn't rendered.
  */
 import { useRef } from "react";

@@ -6,7 +6,7 @@
  * visible. A failed refresh keeps the last good list (docs/specs/listening → Data).
  */
 import { useEffect, useState, type RefObject } from "react";
-import { fetchRecentTracks } from "@/lib/listening/lastfm";
+import { fetchRecentTracks } from "@/lib/listening/listenbrainz";
 import { fixtureTracks } from "@/lib/listening/fixture";
 import type { ListeningSource, Track } from "@/lib/listening/types";
 
@@ -43,7 +43,7 @@ export function useRecentTracks(ref: RefObject<HTMLElement>, source: ListeningSo
   }, [source]);
 
   useEffect(() => {
-    if (source.kind !== "lastfm" || !inView) return;
+    if (source.kind !== "listenbrainz" || !inView) return;
     let controller: AbortController | null = null;
 
     const load = async (): Promise<void> => {

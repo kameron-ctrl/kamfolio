@@ -15,7 +15,7 @@ export function formatPlayedAgo(playedAt: Date, now: Date = new Date()): string 
   return playedAt.toLocaleDateString("en-US", { month: "short", day: "numeric" });
 }
 
-/** Last.fm has no Apple Music IDs, so rows link to a search that lands on the song. */
+/** Listens carry no Apple Music IDs, so rows link to a search that lands on the song. */
 export function appleMusicSearchUrl({ title, artist }: Pick<Track, "title" | "artist">): string {
   const params = new URLSearchParams({ term: `${title} ${artist}` });
   return `https://music.apple.com/us/search?${params}`;

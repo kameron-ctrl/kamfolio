@@ -4,8 +4,9 @@ A two-column section placed after the Journey timeline and before Resume. It sho
 
 ## Data
 
-- Source: Last.fm `user.getrecenttracks`, read directly from the browser (`ws.audioscrobbler.com` sends CORS headers). Apple Music doesn't scrobble on its own, so a scrobbler app on the iPhone/Mac sends plays to Last.fm. The Apple Music API was ruled out: it needs a paid developer membership and a server to hold the user token, and its recent-tracks endpoint has neither timestamps nor a live "now playing".
-- Config, at build time: `NEXT_PUBLIC_LASTFM_USER` and `NEXT_PUBLIC_LASTFM_API_KEY`, set as GitHub repo variables. The key is a read-only Last.fm API key, which Last.fm expects to sit in client code.
+- Source: ListenBrainz `playing-now` and `listens`, read directly from the browser (`api.listenbrainz.org` sends CORS headers, and public listens need no key). Apple Music doesn't scrobble on its own, so a scrobbler app on the iPhone/Mac sends plays to ListenBrainz. It replaced Last.fm on 2027-01-02: since 2026-12-01 Last.fm answers error 33 unless the API key's owner pays for Pro. The Apple Music API was ruled out: it needs a paid developer membership and a server to hold the user token, and its recent-tracks endpoint has neither timestamps nor a live "now playing".
+- Covers: Apple's iTunes Search API (no key, CORS), matched on artist and album, or artist and title. Apple leaves some songs out of its results, so logged plays fall back to the Cover Art Archive image ListenBrainz links. Lookups are cached for the visit and never hold the list up for more than 2.5s.
+- Config, at build time: `NEXT_PUBLIC_LISTENBRAINZ_USER`, set from the GitHub repo variable `LISTENBRAINZ_USER`. It's a public username, not a secret.
 - Fetching: the first fetch happens when the section comes within 200px of the viewport. After that it re-fetches every 30s while the section is on screen and the tab is visible.
 - No config: in production the section isn't rendered at all; in `next dev` it shows fixture tracks so the layout can be worked on.
 - If a refresh fails after data has loaded, the last good list stays on screen. If the first fetch fails, the section shows the offline line.
@@ -26,7 +27,7 @@ Same grid as Resume: `minmax(0,1fr) minmax(0,1.1fr)` columns with a 6vw gap, 16v
 - Rows are 12px/14px padded with 1px hairline dividers and no card chrome.
 - Each row links to an Apple Music search for `title artist` in a new tab. On hover the row gets a `--color-surface` background, the art lifts 2px, and the title underline turns teal. Focus-visible gives a 2px teal outline with a 4px offset.
 
-Missing art (Last.fm's grey star, or none at all) falls back to a tile with the nebula purple→teal gradient and the track's first letter in Michroma.
+Missing art (no confident match, or an image that fails to load) falls back to a tile with the nebula purple→teal gradient and the track's first letter in Michroma.
 
 ## Mobile (<768px)
 

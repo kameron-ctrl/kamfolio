@@ -30,18 +30,16 @@ jobs:
       - name: Check production listening configuration
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         env:
-          LASTFM_USER: ${{ secrets.LASTFM_USER || vars.LASTFM_USER }}
-          LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY || vars.LASTFM_API_KEY }}
+          LISTENBRAINZ_USER: ${{ vars.LISTENBRAINZ_USER }}
         run: |
-          if [ -z "$LASTFM_USER" ] || [ -z "$LASTFM_API_KEY" ]; then
-            echo "::error::Configure LASTFM_USER and LASTFM_API_KEY as repository variables or secrets."
+          if [ -z "$LISTENBRAINZ_USER" ]; then
+            echo "::error::Configure LISTENBRAINZ_USER as a repository variable."
             exit 1
           fi
 
       - run: npm run build
         env:
-          NEXT_PUBLIC_LASTFM_USER: ${{ secrets.LASTFM_USER || vars.LASTFM_USER }}
-          NEXT_PUBLIC_LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY || vars.LASTFM_API_KEY }}
+          NEXT_PUBLIC_LISTENBRAINZ_USER: ${{ vars.LISTENBRAINZ_USER }}
 
       - uses: actions/upload-artifact@v4
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'

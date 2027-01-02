@@ -57,7 +57,7 @@ describe("ListeningSection", () => {
         disconnect(): void {}
       }
     );
-    render(<ListeningSection source={{ kind: "lastfm", user: "u", apiKey: "k", limit: 6 }} />);
+    render(<ListeningSection source={{ kind: "listenbrainz", user: "u", limit: 6 }} />);
     expect(await screen.findByText(/record player's offline/)).toBeInTheDocument();
   });
 });

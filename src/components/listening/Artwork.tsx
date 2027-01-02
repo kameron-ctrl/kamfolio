@@ -13,7 +13,7 @@ const MONOGRAM_SCALE = 0.38;
 
 interface ArtworkProps {
   track: Pick<Track, "title" | "album" | "artworkUrl">;
-  /** Rendered size in CSS px; Last.fm's largest cover is 300px. */
+  /** Rendered size in CSS px; covers are fetched at 300px. */
   size: number;
   className?: string;
 }

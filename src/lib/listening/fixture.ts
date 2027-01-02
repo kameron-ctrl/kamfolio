@@ -1,4 +1,4 @@
-/** Stand-in plays for `next dev` (or NEXT_PUBLIC_LISTENING_DEMO=1) when Last.fm isn't configured. */
+/** Stand-in plays for `next dev` (or NEXT_PUBLIC_LISTENING_DEMO=1) when ListenBrainz isn't configured. */
 import type { Track } from "./types";
 
 const MINUTE_MS = 60_000;
