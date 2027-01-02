@@ -16,10 +16,9 @@ export const LISTENING = {
 } as const;
 
 function resolveSource(): ListeningSource {
-  // Inlined at build time; set as GitHub repo secrets for the deploy build
-  const user = process.env.NEXT_PUBLIC_LASTFM_USER ?? "";
-  const apiKey = process.env.NEXT_PUBLIC_LASTFM_API_KEY ?? "";
-  if (user && apiKey) return { kind: "lastfm", user, apiKey, limit: LISTENING_TRACK_COUNT };
+  // Inlined at build time; set as a GitHub repo variable for the deploy build
+  const user = process.env.NEXT_PUBLIC_LISTENBRAINZ_USER ?? "";
+  if (user) return { kind: "listenbrainz", user, limit: LISTENING_TRACK_COUNT };
   if (process.env.NODE_ENV === "development" || process.env.NEXT_PUBLIC_LISTENING_DEMO === "1") {
     return { kind: "fixture" };
   }

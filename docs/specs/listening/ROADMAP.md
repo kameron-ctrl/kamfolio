@@ -27,7 +27,11 @@ Spec: `docs/specs/listening/SPEC.md`. Branch: `feat/listening-section`. Tick eac
 - [x] `NEXT_PUBLIC_LISTENING_DEMO=1` build: compare against the spec checklist at 1440×900, 375 and 320 (no overflow), and with reduced motion
 - [ ] Open a PR
 
+## ListenBrainz switch (2027-01-02)
+- [x] `src/lib/listening/listenbrainz.ts` replaces `lastfm.ts`; `artwork.ts` finds covers through iTunes Search
+- [x] CI and `LISTENING_SOURCE` read `LISTENBRAINZ_USER` instead of the two `LASTFM_*` values
+
 ## Kameron's manual steps (not for the harness)
-1. Create a Last.fm account, then an API key at https://www.last.fm/api/account/create (read-only key)
-2. Install a scrobbler that sends Apple Music plays to Last.fm (iPhone: "Scrobbles for Last.fm"; Mac: NepTunes or similar)
-3. Add repository variables (or secrets) `LASTFM_USER` and `LASTFM_API_KEY` under GitHub → kamfolio → Settings. Secrets take precedence if both are set. These values are embedded in the public site; the API key is not private.
+1. Create a ListenBrainz account at https://listenbrainz.org and copy the user token from its settings into the scrobbler (the site never needs the token)
+2. Use a scrobbler that sends Apple Music plays to ListenBrainz (iPhone: FastScrobbler 7.0+ lists support)
+3. Add the repository variable `LISTENBRAINZ_USER` under GitHub → kamfolio → Settings → Variables. Deploys from main fail until it's set. The old `LASTFM_*` secrets can then be deleted.
